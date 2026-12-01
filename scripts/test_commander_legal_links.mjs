@@ -33,6 +33,14 @@ for (const page of [commander, specific, general, privacy, legal]) {
 for (const key of ['cmd-general-terms','cmd-legal-product','cmd-legal-open','cmd-specific-scope','cmd-privacy-scope','cmd-legal-docs-nav']) {
   assert.ok(catalog.pt[key] && catalog.en[key], 'BILINGUAL_' + key);
 }
+const directoryUrl = 'https://chatgpt.com/plugins/plugin_asdk_app_6ada47195980819183d26c826574afa7';
+assert.ok(commander.includes('href="' + directoryUrl + '"'), 'Public listing link');
+assert.ok(commander.includes('https://commander.haralabs.com.br/?source=site#devices'), 'Computer setup link');
+for (const locale of ['pt', 'en']) {
+  assert.ok(catalog[locale]['cmd-directory-open'] && catalog[locale]['cmd-portal-setup']);
+  assert.match(catalog[locale]['cmd-demo-review-body'], /100/);
+  assert.doesNotMatch(catalog[locale]['cmd-terms-terceiros-1'], /em revisão|under review/i);
+}
 const previewPath='assets/images/hara-commander-qa-demo-20261110.webp';
 assert.ok(fs.existsSync(path.join(root,'public',previewPath)),'PRODUCT_SCREENSHOT_ASSET');
 assert.doesNotMatch(css,/commander-product-mark/,'NO_ORPHANED_MASCOT_STYLES');
